@@ -4,8 +4,8 @@ date: "2026-12-06"
 summary: "记录 Svior Phase 40 从 Deep Agents / LangChain 切回官方 OpenAI SDK 原生 ReAct 循环的动机、同轮思考续传设计与 httpx.ReadTimeout 排障。"
 tags: ["Agent Runtime", "Svior", "踩坑复盘"]
 status: "draft"
-project: "svior"
-sviorModule: "react-runtime"
+projectName: "Svior"
+projectUrl: "https://leikuman1.github.io/svior-showcase/"
 ---
 
 > 本文为写作大纲占位文件（`src/content/posts/native-openai-sdk-react-runtime.md`），后续可直接替换为完整正文。

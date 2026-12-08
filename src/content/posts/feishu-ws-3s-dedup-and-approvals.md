@@ -4,8 +4,8 @@ date: "2026-12-02"
 summary: "拆解 Svior 如何用隔离守护线程跑 lark-oapi 长连接，通过毫秒级 ACK、SQLite 唯一索引跨重启去重和 2.5s 审批预算构建可靠移动协作闭环。"
 tags: ["飞书通道", "权限治理", "Svior", "踩坑复盘"]
 status: "draft"
-project: "svior"
-sviorModule: "feishu"
+projectName: "Svior"
+projectUrl: "https://leikuman1.github.io/svior-showcase/"
 ---
 
 > 本文为写作大纲占位文件（`src/content/posts/feishu-ws-3s-dedup-and-approvals.md`），后续可直接替换为完整正文。

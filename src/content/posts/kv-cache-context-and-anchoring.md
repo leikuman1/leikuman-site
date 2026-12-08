@@ -4,8 +4,8 @@ date: "2026-12-04"
 summary: "围绕 128K/100K Prefix-Preserving 摘要检查点、SQLite WAL 写穿日志，以及用 env_fingerprint 解决节点上线后的历史拒绝锚定。"
 tags: ["Context Engineering", "Svior", "踩坑复盘"]
 status: "draft"
-project: "svior"
-sviorModule: "context-guard"
+projectName: "Svior"
+projectUrl: "https://leikuman1.github.io/svior-showcase/"
 ---
 
 > 本文为写作大纲占位文件（`src/content/posts/kv-cache-context-and-anchoring.md`），后续可直接替换为完整正文。

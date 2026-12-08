@@ -2,7 +2,6 @@ import { Suspense, lazy } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { BlogListPage } from './pages/BlogListPage'
-import { SviorPage } from './pages/SviorPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 const BlogPostPage = lazy(() =>
@@ -11,7 +10,7 @@ const BlogPostPage = lazy(() =>
 
 function ArticleFallback() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-16 text-xs font-mono text-[var(--fg-muted)] sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-16 text-xs font-mono text-[var(--fg-muted)] sm:px-6">
       Loading article...
     </div>
   )
@@ -32,8 +31,6 @@ export function App() {
               </Suspense>
             }
           />
-          <Route path="svior" element={<SviorPage />} />
-          <Route path="projects/svior" element={<Navigate to="/svior" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -4,8 +4,8 @@ date: "2026-11-30"
 summary: "在 Debian 12 隔离环境下完成 3 组对照 × 11 个真实多轮用例（33 次实模运行），用数据验证 Prompt 与 Tool Schema 的分工边界。"
 tags: ["AgentOps & Eval", "Context Engineering", "Svior"]
 status: "draft"
-project: "svior"
-sviorModule: "sqlite-store"
+projectName: "Svior"
+projectUrl: "https://leikuman1.github.io/svior-showcase/"
 ---
 
 > 本文为写作大纲占位文件（`src/content/posts/prompt-vs-schema-ablation-eval.md`），后续可直接替换为完整正文。

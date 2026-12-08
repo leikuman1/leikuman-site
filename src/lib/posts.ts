@@ -11,8 +11,8 @@ export interface BlogPost {
   summary: string
   tags: string[]
   status: 'published' | 'draft'
-  project?: string
-  sviorModule?: string
+  projectName?: string
+  projectUrl?: string
   readingMinutes: number
   content: string
   headings: TocHeading[]
@@ -108,8 +108,8 @@ export const ALL_POSTS: BlogPost[] = Object.entries(rawModules)
       summary: typeof data.summary === 'string' ? data.summary : '',
       tags,
       status,
-      project: typeof data.project === 'string' ? data.project : undefined,
-      sviorModule: typeof data.sviorModule === 'string' ? data.sviorModule : undefined,
+      projectName: typeof data.projectName === 'string' && data.projectName ? data.projectName : undefined,
+      projectUrl: typeof data.projectUrl === 'string' && data.projectUrl ? data.projectUrl : undefined,
       readingMinutes: estimateReadingMinutes(body),
       content: body,
       headings: extractHeadings(body),

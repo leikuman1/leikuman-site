@@ -1,36 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Github, Mail, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, Github, Mail, Moon, Sun } from 'lucide-react'
 import { SITE } from '../data/profile'
 import { useTheme } from '../hooks/useTheme'
 
 export function Layout() {
   const { theme, toggleTheme } = useTheme()
-  const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
 
-  const isBlogActive = location.pathname === '/' || location.pathname.startsWith('/blog')
-  const isSviorActive = location.pathname.startsWith('/svior')
-
   useEffect(() => {
-    setMobileOpen(false)
     if (!location.hash) {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
   }, [location.pathname, location.hash])
 
-  const navLinkClass = (active: boolean) =>
-    [
-      'rounded-md px-3 py-1.5 text-sm transition-colors',
-      active
-        ? 'bg-[var(--bg-elevated)] font-medium text-[var(--fg)]'
-        : 'text-[var(--fg-secondary)] hover:text-[var(--fg)]',
-    ].join(' ')
-
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-950">
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link
             to="/"
             className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--fg)]"
@@ -39,16 +26,8 @@ export function Layout() {
               L
             </span>
             <span>{SITE.title}</span>
+            <span className="text-xs font-normal text-[var(--fg-muted)]">/ Blog</span>
           </Link>
-
-          <nav className="hidden items-center gap-1 md:flex" aria-label="主导航">
-            <Link to="/" className={navLinkClass(isBlogActive)}>
-              工程博客
-            </Link>
-            <Link to="/svior" className={navLinkClass(isSviorActive)}>
-              Svior 项目
-            </Link>
-          </nav>
 
           <div className="flex items-center gap-1.5">
             <a
@@ -68,29 +47,8 @@ export function Layout() {
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label="展开导航菜单"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] text-[var(--fg-secondary)] md:hidden"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
           </div>
         </div>
-
-        {mobileOpen ? (
-          <div className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 md:hidden">
-            <nav className="flex flex-col gap-1">
-              <Link to="/" className={navLinkClass(isBlogActive)}>
-                工程博客
-              </Link>
-              <Link to="/svior" className={navLinkClass(isSviorActive)}>
-                Svior 项目
-              </Link>
-            </nav>
-          </div>
-        ) : null}
       </header>
 
       <main className="flex-1">
@@ -98,7 +56,7 @@ export function Layout() {
       </main>
 
       <footer className="mt-20 border-t border-[var(--border)] bg-[var(--bg-subtle)]">
-        <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-4xl flex-col gap-3 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-2 text-xs text-[var(--fg-secondary)]">
             <span className="font-medium text-[var(--fg)]">{SITE.author}</span>
             <span className="text-[var(--fg-muted)]">·</span>
@@ -106,12 +64,6 @@ export function Layout() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--fg-secondary)]">
-            <Link to="/" className="hover:text-[var(--fg)]">
-              工程博客
-            </Link>
-            <Link to="/svior" className="hover:text-[var(--fg)]">
-              Svior 项目
-            </Link>
             <a
               href={SITE.githubUrl}
               target="_blank"

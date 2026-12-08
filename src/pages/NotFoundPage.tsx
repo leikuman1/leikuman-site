@@ -7,21 +7,13 @@ export function NotFoundPage() {
         404 · Not Found
       </div>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-[var(--fg)]">页面不存在</h1>
-      <p className="mt-2 text-sm text-[var(--fg-secondary)]">
-        你可以回到工程博客，或直接查看 Svior 项目展示。
-      </p>
-      <div className="mt-7 flex justify-center gap-3">
+      <p className="mt-2 text-sm text-[var(--fg-secondary)]">请返回文章列表继续浏览。</p>
+      <div className="mt-7 flex justify-center">
         <Link
           to="/"
           className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)]"
         >
           返回工程博客
-        </Link>
-        <Link
-          to="/svior"
-          className="rounded-lg border border-[var(--border-strong)] px-4 py-2 text-sm font-medium text-[var(--fg)]"
-        >
-          查看 Svior
         </Link>
       </div>
     </div>

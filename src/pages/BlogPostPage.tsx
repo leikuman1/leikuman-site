@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
-import { ArrowLeft, ArrowRight, Calendar, Clock, Layers } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Calendar, Clock, Layers } from 'lucide-react'
 import { getPostBySlug, slugifyHeading } from '../lib/posts'
 
 function flattenText(node: ReactNode): string {
@@ -25,18 +25,12 @@ export function BlogPostPage() {
       <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
         <div className="font-mono text-xs text-[var(--fg-muted)]">404 · ARTICLE NOT FOUND</div>
         <h1 className="mt-3 text-2xl font-bold text-[var(--fg)]">文章不存在或尚未发布</h1>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex justify-center">
           <Link
             to="/"
             className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)]"
           >
-            返回工程博客
-          </Link>
-          <Link
-            to="/svior"
-            className="rounded-lg border border-[var(--border)] px-4 py-2 text-xs font-medium text-[var(--fg)]"
-          >
-            查看 Svior 展示页
+            返回文章列表
           </Link>
         </div>
       </div>
@@ -44,13 +38,13 @@ export function BlogPostPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
       <Link
         to="/"
         className="inline-flex items-center gap-1.5 text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        返回工程博客
+        返回文章列表
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-12">
@@ -95,19 +89,21 @@ export function BlogPostPage() {
             </div>
           </header>
 
-          {post.project === 'svior' ? (
+          {post.projectName && post.projectUrl ? (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3 text-xs">
               <div className="flex items-center gap-2 text-[var(--fg-secondary)]">
                 <Layers className="h-4 w-4 text-[var(--fg)]" />
-                <span>本文属于 Svior 个人智能体中枢工程复盘系列</span>
+                <span>本文归属于项目：{post.projectName}</span>
               </div>
-              <Link
-                to="/svior#architecture"
+              <a
+                href={post.projectUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-[var(--fg)] hover:underline"
               >
-                查看 Svior 系统架构
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                查看项目介绍页
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           ) : null}
 
@@ -166,17 +162,20 @@ export function BlogPostPage() {
               )}
             </div>
 
-            {post.project === 'svior' ? (
-              <Link
-                to="/svior"
+            {post.projectName && post.projectUrl ? (
+              <a
+                href={post.projectUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="block rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-xs transition-colors hover:border-[var(--fg)]"
               >
                 <div className="font-mono text-[10px] text-[var(--fg-muted)]">RELATED PROJECT</div>
-                <div className="mt-1 font-semibold text-[var(--fg)]">Svior 个人智能体中枢</div>
-                <div className="mt-1 text-[var(--fg-secondary)]">
-                  回到交互架构图与全部排障清单 →
+                <div className="mt-1 inline-flex items-center gap-1 font-semibold text-[var(--fg)]">
+                  {post.projectName}
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </div>
-              </Link>
+                <div className="mt-1 text-[var(--fg-secondary)]">前往独立项目展示页</div>
+              </a>
             ) : null}
           </div>
         </aside>
