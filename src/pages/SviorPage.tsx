@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
@@ -29,15 +28,7 @@ export function SviorPage() {
       {/* Header Banner */}
       <section className="bg-grid-subtle border-b border-[var(--border)]">
         <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            返回个人主页
-          </Link>
-
-          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
               Flagship Project · Phase 40
             </span>
@@ -229,7 +220,7 @@ export function SviorPage() {
             </h2>
           </div>
           <Link
-            to="/blog"
+            to="/"
             className="inline-flex items-center gap-1 text-xs font-medium text-[var(--fg-secondary)] hover:text-[var(--fg)]"
           >
             前往博客查看全部复盘

@@ -27,13 +27,13 @@ export function BlogPostPage() {
         <h1 className="mt-3 text-2xl font-bold text-[var(--fg)]">文章不存在或尚未发布</h1>
         <div className="mt-6 flex justify-center gap-3">
           <Link
-            to="/blog"
+            to="/"
             className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-medium text-[var(--accent-fg)]"
           >
             返回工程博客
           </Link>
           <Link
-            to="/projects/svior"
+            to="/svior"
             className="rounded-lg border border-[var(--border)] px-4 py-2 text-xs font-medium text-[var(--fg)]"
           >
             查看 Svior 展示页
@@ -46,7 +46,7 @@ export function BlogPostPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
       <Link
-        to="/blog"
+        to="/"
         className="inline-flex items-center gap-1.5 text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
@@ -102,7 +102,7 @@ export function BlogPostPage() {
                 <span>本文属于 Svior 个人智能体中枢工程复盘系列</span>
               </div>
               <Link
-                to="/projects/svior#architecture"
+                to="/svior#architecture"
                 className="inline-flex items-center gap-1 font-medium text-[var(--fg)] hover:underline"
               >
                 查看 Svior 系统架构
@@ -168,7 +168,7 @@ export function BlogPostPage() {
 
             {post.project === 'svior' ? (
               <Link
-                to="/projects/svior"
+                to="/svior"
                 className="block rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-xs transition-colors hover:border-[var(--fg)]"
               >
                 <div className="font-mono text-[10px] text-[var(--fg-muted)]">RELATED PROJECT</div>

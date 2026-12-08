@@ -1,9 +1,8 @@
 import { Suspense, lazy } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
-import { HomePage } from './pages/HomePage'
-import { SviorPage } from './pages/SviorPage'
 import { BlogListPage } from './pages/BlogListPage'
+import { SviorPage } from './pages/SviorPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 const BlogPostPage = lazy(() =>
@@ -23,9 +22,8 @@ export function App() {
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="projects/svior" element={<SviorPage />} />
-          <Route path="blog" element={<BlogListPage />} />
+          <Route index element={<BlogListPage />} />
+          <Route path="blog" element={<Navigate to="/" replace />} />
           <Route
             path="blog/:slug"
             element={
@@ -34,6 +32,8 @@ export function App() {
               </Suspense>
             }
           />
+          <Route path="svior" element={<SviorPage />} />
+          <Route path="projects/svior" element={<Navigate to="/svior" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
