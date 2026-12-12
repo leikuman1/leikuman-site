@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
@@ -13,18 +13,37 @@ function getInitialTheme(): Theme {
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const isFirstRender = useRef(true)
 
   useEffect(() => {
     const root = document.documentElement
+
+    if (!isFirstRender.current) {
+      root.classList.add('theme-switching')
+    }
+    isFirstRender.current = false
+
     if (theme === 'dark') {
       root.classList.add('dark')
     } else {
       root.classList.remove('dark')
     }
+
+    // Force style recalc before restoring transitions so all elements switch in one crisp frame
+    void window.getComputedStyle(root).color
+    const raf = window.requestAnimationFrame(() => {
+      root.classList.remove('theme-switching')
+    })
+
     try {
       window.localStorage.setItem(STORAGE_KEY, theme)
     } catch {
       // ignore storage errors
+    }
+
+    return () => {
+      window.cancelAnimationFrame(raf)
+      root.classList.remove('theme-switching')
     }
   }, [theme])
 

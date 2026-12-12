@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "new": "node scripts/new-post.mjs",
     "check": "tsc --noEmit",
     "build": "tsc -b && vite build && node scripts/postbuild-spa.mjs",
     "preview": "vite preview"

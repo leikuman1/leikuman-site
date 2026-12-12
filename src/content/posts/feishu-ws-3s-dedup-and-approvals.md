@@ -2,6 +2,9 @@
 title: "飞书官方长连接实战：3 秒超时防重发、SQLite 持久去重与卡片审批"
 date: "2026-12-02"
 summary: "拆解 Svior 如何用隔离守护线程跑 lark-oapi 长连接，通过毫秒级 ACK、SQLite 唯一索引跨重启去重和 2.5s 审批预算构建可靠移动协作闭环。"
+category: "工程实践"
+series: "Svior 架构手记"
+seriesOrder: 3
 tags: ["飞书通道", "权限治理", "Svior", "踩坑复盘"]
 status: "draft"
 projectName: "Svior"

@@ -2,6 +2,10 @@
 title: "为什么我移除了 LangChain：用原生 OpenAI SDK 重写 ReAct 运行时"
 date: "2026-12-06"
 summary: "记录 Svior Phase 40 从 Deep Agents / LangChain 切回官方 OpenAI SDK 原生 ReAct 循环的动机、同轮思考续传设计与 httpx.ReadTimeout 排障。"
+category: "AI Agent"
+series: "Svior 架构手记"
+seriesOrder: 6
+pinned: true
 tags: ["Agent Runtime", "Svior", "踩坑复盘"]
 status: "draft"
 projectName: "Svior"

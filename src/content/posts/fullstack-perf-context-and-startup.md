@@ -2,6 +2,9 @@
 title: "全栈性能实战：把 Context Window 切换卡顿和首屏三步瀑布流打下来"
 date: "2026-12-01"
 summary: "从 686 KB 到 60 KB（热启动 -91.3%）：后端哈希共享池去重、GZip 与 immutable 缓存，叠加前端 SWR 缓存与首帧直跳并行拉取。"
+category: "工程实践"
+series: "Svior 架构手记"
+seriesOrder: 2
 tags: ["全栈性能", "React", "Svior"]
 status: "draft"
 projectName: "Svior"

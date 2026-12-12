@@ -2,6 +2,9 @@
 title: "云边协同踩坑：Tailscale 私网直连、33 秒静默断连与双实例互踢"
 date: "2026-12-03"
 summary: "记录 Rust/Tauri 桌面边缘节点 svior-desktop 从 SSH 隧道演进至 Tailscale Serve 零 Token WSS 直连的排障全过程。"
+category: "系统架构"
+series: "Svior 架构手记"
+seriesOrder: 4
 tags: ["云边协同", "Rust/Tauri", "Svior", "踩坑复盘"]
 status: "draft"
 projectName: "Svior"
@@ -17,8 +20,7 @@ projectUrl: "https://leikuman1.github.io/svior-showcase/"
 ## 2. BUG-02：桌面端双实例互踢
 
 - 未加单实例锁导致重启/唤醒时并发连入，云端顶号时旧 RPC 挂起。
-- 桌面端增加单实例互斥锁，云端 
-odeRegistry` 顶替旧连接时立刻 fail-fast。
+- 桌面端增加单实例互斥锁，云端 `NodeRegistry` 顶替旧连接时立刻 fail-fast。
 
 ## 3. BUG-03：33 秒静默断连与离线 waiting_node 续跑
 

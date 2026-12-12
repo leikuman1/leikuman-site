@@ -2,6 +2,9 @@
 title: "一次 Agent 消融实验：工具路由规则写进 System Prompt 还是 Tool Schema？"
 date: "2026-11-30"
 summary: "在 Debian 12 隔离环境下完成 3 组对照 × 11 个真实多轮用例（33 次实模运行），用数据验证 Prompt 与 Tool Schema 的分工边界。"
+category: "AI Agent"
+series: "Svior 架构手记"
+seriesOrder: 1
 tags: ["AgentOps & Eval", "Context Engineering", "Svior"]
 status: "draft"
 projectName: "Svior"

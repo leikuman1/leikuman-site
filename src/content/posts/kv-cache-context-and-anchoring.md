@@ -2,6 +2,9 @@
 title: "长上下文 Agent 的 KV-Cache 保护与“历史拒绝锚定”排障实录"
 date: "2026-12-04"
 summary: "围绕 128K/100K Prefix-Preserving 摘要检查点、SQLite WAL 写穿日志，以及用 env_fingerprint 解决节点上线后的历史拒绝锚定。"
+category: "AI Agent"
+series: "Svior 架构手记"
+seriesOrder: 5
 tags: ["Context Engineering", "Svior", "踩坑复盘"]
 status: "draft"
 projectName: "Svior"
